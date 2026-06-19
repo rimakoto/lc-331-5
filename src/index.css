@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.5;
+  font-weight: 400;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+@layer utilities {
+  .pixel-border {
+    box-shadow:
+      0 -4px 0 0 currentColor,
+      0 4px 0 0 currentColor,
+      -4px 0 0 0 currentColor,
+      4px 0 0 0 currentColor,
+      0 0 0 4px currentColor;
+  }
+
+  .pixel-border-thin {
+    box-shadow:
+      0 -2px 0 0 currentColor,
+      0 2px 0 0 currentColor,
+      -2px 0 0 0 currentColor,
+      2px 0 0 0 currentColor;
+  }
+
+  .pixel-text-shadow {
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .pixel-btn {
+    @apply font-pixel text-xs px-4 py-2 bg-pixel-bgLight text-white border-2 border-white;
+    image-rendering: pixelated;
+    transition: all 0.1s;
+  }
+
+  .pixel-btn:hover {
+    @apply bg-pixel-accent;
+    animation: pixelShake 0.3s ease-in-out;
+  }
+
+  .pixel-btn:active {
+    transform: translate(2px, 2px);
+  }
+}
